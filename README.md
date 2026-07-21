@@ -1,5 +1,7 @@
 # flutter_basic_kit_library
 
+*Read this in other languages: [한국어](README.ko.md)*
+
 A starter-kit package that bundles the Flutter/Dart dependencies you add to
 almost every new project — UI widgets, routing, dependency injection,
 networking, and immutable-model codegen — behind a single dependency.
