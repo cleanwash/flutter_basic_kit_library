@@ -1,3 +1,8 @@
+## 0.0.3
+
+* Added `intl` (date/number formatting, i18n) and `flutter_secure_storage`
+  (secure token storage) to the bundled dependency stack.
+
 ## 0.0.2
 
 * Upgraded direct dependencies to their latest stable majors: `freezed_annotation` (3.x), `get_it` (9.x), `go_router` (17.x), `google_fonts` (8.x), `injectable` (3.x); matched `freezed` (3.2.5, stable) and `injectable_generator` accordingly.

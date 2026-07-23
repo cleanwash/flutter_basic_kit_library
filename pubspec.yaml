@@ -1,6 +1,6 @@
 name: flutter_basic_kit_library
 description: "A collection of basic Flutter UI widgets and app-scaffolding utilities used across cleanwash projects."
-version: 0.0.2
+version: 0.0.3
 homepage: "https://github.com/cleanwash/flutter_basic_kit_library"
 repository: "https://github.com/cleanwash/flutter_basic_kit_library"
 
@@ -23,6 +23,8 @@ dependencies:
   injectable: ^3.0.0
   retrofit: ^4.9.2
   dio: ^5.10.0
+  intl: ^0.20.3
+  flutter_secure_storage: ^10.3.1
 
 dev_dependencies:
   build_runner: ^2.4.11
