@@ -1,3 +1,10 @@
+## 0.0.4
+
+* Moved `flutter_native_splash` from `dependencies` to `dev_dependencies` — it's a
+  build-time code generator (`dart run flutter_native_splash:create`), not something
+  consumer apps import at runtime.
+  _(요약: flutter_native_splash를 dependencies에서 dev_dependencies로 이동 — 런타임에 import하는 게 아니라 빌드 시점 코드 생성 도구이기 때문)_
+
 ## 0.0.3
 
 * Added `intl` (date/number formatting, i18n) and `flutter_secure_storage`
