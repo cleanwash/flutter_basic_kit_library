@@ -12,7 +12,6 @@ networking, and immutable-model codegen — behind a single dependency.
 - `cupertino_icons` — iOS-style icons
 - `curved_navigation_bar` — curved bottom navigation bar
 - `google_fonts` — Google Fonts integration
-- `flutter_native_splash` — native splash screen generator
 
 ### App structure / state management
 - `go_router` — declarative routing
@@ -26,9 +25,10 @@ networking, and immutable-model codegen — behind a single dependency.
 - `freezed_annotation` — annotations for immutable (`freezed`) models
 - `json_annotation` — annotations for JSON serialization
 
-> `freezed`, `json_serializable`, `retrofit_generator`, `injectable_generator`
-> and `build_runner` are only needed for code generation, so they're listed
-> as `dev_dependencies`. Adding this package does **not** run code
+> `freezed`, `json_serializable`, `retrofit_generator`, `injectable_generator`,
+> `build_runner`, and `flutter_native_splash` are dev-only (code generation /
+> build-time tools), so they're listed as `dev_dependencies`. Adding this
+> package does **not** run code
 > generation for you — the models/API clients/DI code you generate with
 > these tools still live in your own project, and your project needs its
 > own `dev_dependencies` on `build_runner` (etc.) to run:
@@ -41,12 +41,26 @@ networking, and immutable-model codegen — behind a single dependency.
 
 ```yaml
 dependencies:
-  flutter_basic_kit_library: ^0.0.2
+  flutter_basic_kit_library: ^0.0.5
 ```
 
 ```bash
 flutter pub get
 ```
+
+> `flutter pub get` makes every bundled package importable, but `pubspec.yaml`
+> will still only show this one line — the individual package names aren't
+> written out. If you want them listed explicitly (e.g. to see at a glance
+> what's actually pinned, or before running `flutter pub outdated`), run the
+> `init` command once:
+>
+> ```bash
+> dart run flutter_basic_kit_library:init
+> ```
+>
+> Or, after `dart pub global activate flutter_basic_kit_library`, the
+> shorthand `basic_kit init` works the same way. This only rewrites
+> `pubspec.yaml` — it never touches your `lib/` code.
 
 ## Usage
 

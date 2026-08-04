@@ -1,3 +1,9 @@
+## 0.0.5
+
+_(요약: basic_kit 단독 사용자를 위한 init 명령 추가 — pubspec.yaml에 번들 패키지 이름을 실제로 적어줌)_
+
+* Added an `init` command (`dart run flutter_basic_kit_library:init`, or `basic_kit init` after `dart pub global activate`), mirroring the same dependency-sync mechanism riverpod_kit/provider_kit/bloc_kit already use internally. Previously, adding just `flutter_basic_kit_library` and running `flutter pub get` made every bundled package importable but left `pubspec.yaml` showing only the one opaque line — this command writes each bundled package in as an explicit, named `dependencies`/`dev_dependencies` entry instead.
+
 ## 0.0.4
 
 * Moved `flutter_native_splash` from `dependencies` to `dev_dependencies` — it's a

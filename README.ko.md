@@ -10,7 +10,6 @@ Flutter/Dart 프로젝트를 새로 시작할 때 반복적으로 붙이는 기�
 - `cupertino_icons` — iOS 스타일 아이콘
 - `curved_navigation_bar` — 곡선형 하단 내비게이션 바
 - `google_fonts` — Google Fonts 연동
-- `flutter_native_splash` — 스플래시 화면 생성 도구
 
 ### 앱 구조 / 상태 관리
 - `go_router` — 선언형 라우팅
@@ -24,7 +23,7 @@ Flutter/Dart 프로젝트를 새로 시작할 때 반복적으로 붙이는 기�
 - `freezed_annotation` — 불변 모델(freezed) 어노테이션
 - `json_annotation` — JSON 직렬화 어노테이션
 
-> `freezed`, `json_serializable`, `retrofit_generator`, `injectable_generator`, `build_runner`는 코드 생성 시에만 필요한 개발 도구라 `dev_dependencies`로 포함되어 있습니다. **이 라이브러리를 설치한다고 자동으로 코드 생성이 되는 것은 아니며**, 이 도구들로 만드는 모델/API 클라이언트/DI 코드는 이 라이브러리를 사용하는 프로젝트에서 직접 작성하고, 각자의 프로젝트에 `build_runner` 등을 `dev_dependencies`로 추가한 뒤 아래처럼 실행해야 합니다.
+> `freezed`, `json_serializable`, `retrofit_generator`, `injectable_generator`, `build_runner`, `flutter_native_splash`는 코드 생성/빌드 시에만 필요한 개발 도구라 `dev_dependencies`로 포함되어 있습니다. **이 라이브러리를 설치한다고 자동으로 코드 생성이 되는 것은 아니며**, 이 도구들로 만드는 모델/API 클라이언트/DI 코드는 이 라이브러리를 사용하는 프로젝트에서 직접 작성하고, 각자의 프로젝트에 `build_runner` 등을 `dev_dependencies`로 추가한 뒤 아래처럼 실행해야 합니다.
 
 ```bash
 dart run build_runner build --delete-conflicting-outputs
@@ -34,12 +33,20 @@ dart run build_runner build --delete-conflicting-outputs
 
 ```yaml
 dependencies:
-  flutter_basic_kit_library: ^0.0.2
+  flutter_basic_kit_library: ^0.0.5
 ```
 
 ```bash
 flutter pub get
 ```
+
+> `flutter pub get`만 해도 번들된 패키지들은 바로 import해서 쓸 수 있지만, `pubspec.yaml`엔 이 한 줄만 보이고 개별 패키지 이름은 안 적힙니다. 실제로 뭐가 깔려있는지 `pubspec.yaml`에 명시적으로 남기고 싶다면 `init` 명령을 한 번 실행하세요.
+>
+> ```bash
+> dart run flutter_basic_kit_library:init
+> ```
+>
+> 또는 `dart pub global activate flutter_basic_kit_library`로 전역 설치한 뒤 `basic_kit init`으로도 동일하게 동작합니다. `pubspec.yaml`만 수정할 뿐, `lib/` 코드는 건드리지 않습니다.
 
 ## 사용 예시
 
